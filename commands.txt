@@ -1,0 +1,43 @@
+Environment Setup:
+
+conda create -n re-id python=3.10 -y 
+
+conda activate re-id
+
+install torch, and torchvision from here: https://pytorch.org/get-started/locally/ 
+
+pip install -r requirements.txt
+
+pip install gdown 
+pip install --upgrade gdown 
+
+====
+Download Market1501 Dataset:
+gdown 0B8-rUzbwVRk0c054eEozWG9COHM
+
+Download DukeMTMC-reID Dataset:
+gdown 1jjE85dRCMOgRtvJ5RQV9-Afs-2_5dY3O
+
+then Unzip it.
+====
+Prepare Dataset for initial training:
+
+python prepare.py (prepare Market-1501 dataset for initial supervised training.)
+
+python prepare_Duke.py (prepare DukeMTMC-reID dataset for unsupervised training.)
+
+====
+Copy all the images of Duke dataset to unlabeled_images folder if it is empty.
+====
+
+Initial Training on Market-1501 dataset:
+python initial_training.py
+
+Evaluate Initially Trained model on Market-1501 val dataset:
+python evaluate_model.py
+
+====
+
+python unsupervised.py
+
+
